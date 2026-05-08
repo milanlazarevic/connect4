@@ -2,22 +2,19 @@ package ui
 
 import androidx.compose.runtime.*
 import org.jetbrains.compose.web.dom.*
+import ui.screens.ConfigurationScreen
+import ui.screens.GameConfig
+import ui.screens.TableScreen
 
 @Composable
 fun App() {
-    var text by remember { mutableStateOf("Click the button") }
+    var config: GameConfig? by remember { mutableStateOf(null) }
 
-    Div {
-        P (attrs = { classes("setup_section-title") }){
-            Text(text)
-        }
-
-        Button(attrs = {
-            onClick {
-                text = "Hello World"
-            }
-        }) {
-            Text("Click me")
-        }
+    if (config == null) {
+        ConfigurationScreen { config = it }
+    } else {
+        TableScreen(config!!, onBack = {
+            config = null
+        })
     }
 }
