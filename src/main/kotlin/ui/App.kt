@@ -1,3 +1,5 @@
+package ui
+
 import androidx.compose.runtime.*
 import org.jetbrains.compose.web.dom.*
 
