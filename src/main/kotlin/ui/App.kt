@@ -13,6 +13,8 @@ fun App() {
     if (config == null) {
         ConfigurationScreen { config = it }
     } else {
-        TableScreen(config!!)
+        TableScreen(config!!, onBack = {
+            config = null
+        })
     }
 }
