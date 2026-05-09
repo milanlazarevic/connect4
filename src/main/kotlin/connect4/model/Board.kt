@@ -1,6 +1,8 @@
 package connect4.model
 
+import kotlinx.serialization.Serializable
 
+@Serializable
 class Board (
     val board: List<List<CellState>>,
     val connectN: Int = 4
