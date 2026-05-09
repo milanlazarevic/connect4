@@ -499,3 +499,26 @@ canvas {
     position: fixed !important;
     z-index: 9999 !important;
 }
+
+.disc {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    margin: 4px;
+
+    animation: drop-in 0.25s ease-out;
+}
+
+@keyframes drop-in {
+    from {
+        transform: translateY(-200px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+.disc--animate {
+    animation: drop-in 0.25s ease-out;
+}
