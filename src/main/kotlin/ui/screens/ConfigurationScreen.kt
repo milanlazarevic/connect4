@@ -1,6 +1,7 @@
 package ui.screens
 
 import androidx.compose.runtime.*
+import connect4.model.GameConfig
 import org.jetbrains.compose.web.dom.Button
 import org.jetbrains.compose.web.dom.Div
 import org.jetbrains.compose.web.dom.H1
@@ -8,13 +9,6 @@ import org.jetbrains.compose.web.dom.Text
 import ui.components.PlayerInput
 import ui.components.Slider
 
-data class GameConfig(
-    val player1Name: String = "",
-    val player2Name: String = "",
-    val boardWidth: Int = 7,
-    val boardHeight: Int = 6,
-    val winCondition: Int = 4
-)
 
 @Composable
 fun ConfigurationScreen(

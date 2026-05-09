@@ -1,6 +1,8 @@
 package connect4.model
 
+import kotlinx.serialization.Serializable
 
+@Serializable
 data class GameState(
     val board: Board,
     val nextToPlay: Player?,
