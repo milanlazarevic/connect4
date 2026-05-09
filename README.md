@@ -42,6 +42,7 @@ The project is split into three layers:
 
 ## Further improvements
 
+- Optimize **WinDetectionService**
 - Work on better animations
 - More precise testing
 - Think about better responsibility tactics to improve UI/UX
