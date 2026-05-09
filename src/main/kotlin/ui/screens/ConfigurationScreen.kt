@@ -20,8 +20,8 @@ data class GameConfig(
 fun ConfigurationScreen(
     onStartGame: (GameConfig) -> Unit = {}
 ) {
-    var player1Name by remember { mutableStateOf("") }
-    var player2Name by remember { mutableStateOf("") }
+    var player1Name by remember { mutableStateOf("a") }
+    var player2Name by remember { mutableStateOf("b") }
     var boardWidth by remember { mutableStateOf(7) }
     var boardHeight by remember { mutableStateOf(6) }
     var winCondition by remember { mutableStateOf(4) }

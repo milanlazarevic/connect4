@@ -1,44 +1,30 @@
 package ui.screens
 
 import androidx.compose.runtime.*
+import connect4.model.Player
+import connect4.service.GameService
 import org.jetbrains.compose.web.dom.*
 import ui.components.Board
+import ui.components.WinModal
 
-enum class CellState {
-    EMPTY,
-    RED,
-    YELLOW
-}
 
 @Composable
 fun TableScreen(config: GameConfig, onBack: () -> Unit) {
-
-    val rows = config.boardHeight
-    val cols = config.boardWidth
-
-    var currentPlayer by remember { mutableStateOf(CellState.RED) }
-
-    var board by remember {
-        mutableStateOf(
-            List(cols) {
-                MutableList(rows) { CellState.EMPTY }
-            }
-        )
+    val gameService = remember { GameService() }
+    var gameState by remember {
+        mutableStateOf(gameService.createInitialGameState(
+            config.boardHeight, config.boardWidth, config.winCondition))
     }
+    console.log("OVdje sam dobro odradio!")
+    val rows = gameState.board.rows
+    val cols = gameState.board.columns
+    var showWinModal by remember { mutableStateOf(false) }
 
     fun dropDisc(colIndex: Int) {
-        val column = board[colIndex]
-
-        // Top of the board is index 0, bottom is rows - 1
-        for (row in rows - 1 downTo 0) {
-            if (column[row] == CellState.EMPTY) {
-                // Deep copy board to trigger recomposition
-                val updatedBoard = board.map { it.toMutableList() }
-                updatedBoard[colIndex][row] = currentPlayer
-
-                board = updatedBoard
-                currentPlayer = if (currentPlayer == CellState.RED) CellState.YELLOW else CellState.RED
-                break
+        gameService.applyMove(gameState, colIndex)?.let { newState ->
+            gameState = newState
+            if (newState.isOver) {
+                showWinModal = true
             }
         }
     }
@@ -60,27 +46,42 @@ fun TableScreen(config: GameConfig, onBack: () -> Unit) {
             Div({
                 classes(
                     "disc-indicator",
-                    if (currentPlayer == CellState.RED) "disc-indicator--red" else "disc-indicator--yellow"
+                    if (gameState.nextToPlay == Player.RED) "disc-indicator--red" else "disc-indicator--yellow"
                 )
             })
 
             Div({ classes("game_status-text") }) {
-                val activeName = if (currentPlayer == CellState.RED) config.player1Name else config.player2Name
+                val activeName = if (gameState.nextToPlay == Player.RED) config.player1Name else config.player2Name
                 Text("$activeName's Turn")
             }
         }
-        Board(board, cols, rows) { dropDisc(it) }
+        Board(gameState.board, cols, rows) { dropDisc(it) }
 
         Div({ classes("game_footer") }) {
             Button({
                 classes("btn", "btn--secondary")
                 onClick {
-                    board = List(cols) { MutableList(rows) { CellState.EMPTY } }
-                    currentPlayer = CellState.RED
+                    gameService.resetGame(gameState)
                 }
             }) {
                 Text("Restart Game")
             }
         }
+    }
+    if (showWinModal) {
+        WinModal(
+            winner = gameState.winner,
+            isDraw = gameState.isDraw,
+            player1Name = config.player1Name,
+            player2Name = config.player2Name,
+            onPlayAgain = {
+                gameState = gameService.resetGame(gameState)
+                showWinModal = false
+            },
+            onBackToConfig = {
+                showWinModal = false
+                onBack()
+            }
+        )
     }
 }

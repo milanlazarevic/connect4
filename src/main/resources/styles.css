@@ -494,3 +494,8 @@ body {
         gap: clamp(2px, 0.5vw, 6px);
     }
 }
+canvas {
+    pointer-events: none;
+    position: fixed !important;
+    z-index: 9999 !important;
+}
