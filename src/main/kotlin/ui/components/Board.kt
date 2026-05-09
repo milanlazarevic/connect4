@@ -1,12 +1,12 @@
 package ui.components
 
 import androidx.compose.runtime.Composable
+import connect4.model.Board
+import connect4.model.CellState.*
 import org.jetbrains.compose.web.dom.Div
-import ui.screens.CellState
-import ui.screens.CellState.*
 
 @Composable
-fun Board(board: List<MutableList<CellState>>, cols: Int, rows: Int, onDrop: (Int) -> Unit) {
+fun Board(board: Board, cols: Int, rows: Int, onDrop: (Int) -> Unit) {
     Div({ classes("game_board") }) {
         Div({
             classes("board")
@@ -17,14 +17,14 @@ fun Board(board: List<MutableList<CellState>>, cols: Int, rows: Int, onDrop: (In
             for (col in 0 until cols) {
                 Div({
                     classes("board_column")
-                    if (board[col][0] != EMPTY) {
+                    if (board.board[0][col] != EMPTY) {
                         classes("board_column--invalid")
                     } else {
                         onClick { onDrop(col) }
                     }
                 }) {
                     for (row in 0 until rows) {
-                        val cell = board[col][row]
+                        val cell = board.board[row][col]
                         Div({
                             classes("board_cell")
                             when (cell) {
